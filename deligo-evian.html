@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DeliGo Évian – Livraison locale rapide</title>
+  <meta name="description" content="Livraison locale rapide à Évian-les-Bains et alentours (30 km). Restaurants, courses, médicaments, colis. 7j/7 de 8h à minuit. Tarifs dès 10 €. Appelez le 07 59 66 23 38.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="DeliGo Évian – Livraison locale rapide">
+  <meta property="og:description" content="On vous livre tout, partout à Évian et alentours. 7j/7 de 8h à minuit – dès 10 €.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚚</text></svg>">
+  <style>
+    :root{
+      --bg:#0f172a;        /* bleu nuit */
+      --fg:#e2e8f0;        /* texte principal */
+      --muted:#94a3b8;     /* texte secondaire */
+      --brand:#22c55e;     /* vert CTA */
+      --brand-dark:#16a34a;
+      --card:#111827;      /* fond cartes */
+      --accent:#38bdf8;    /* cyan pour détails */
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Noto Sans',sans-serif;}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1100px;margin-inline:auto;padding: clamp(16px, 2vw, 24px);}
+    header.hero{
+      position:relative;
+      overflow:hidden;
+      border-bottom:1px solid rgba(255,255,255,.06);
+      background: radial-gradient(1200px 600px at 70% -10%, rgba(56,189,248,.15), transparent),
+                  radial-gradient(900px 400px at -10% 40%, rgba(34,197,94,.15), transparent);
+    }
+    .hero-inner{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;min-height:72vh}
+    @media (max-width:900px){.hero-inner{grid-template-columns:1fr;min-height:auto}}
+    h1{font-size: clamp(28px, 5vw, 54px);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-0.02em}
+    p.lead{font-size: clamp(16px, 2.2vw, 20px);color:var(--muted);margin:0 0 18px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:14px 20px;border-radius:12px;font-weight:700;
+      background:var(--brand);color:#062a16;box-shadow:0 10px 30px rgba(34,197,94,.25);
+      transition:transform .06s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover{transform:translateY(-1px);background:var(--brand-dark);box-shadow:0 14px 34px rgba(22,163,74,.35)}
+    .btn.outline{background:transparent;color:var(--fg);border:1px solid rgba(255,255,255,.18)}
+    .cardgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+    @media (max-width:900px){.cardgrid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:520px){.cardgrid{grid-template-columns:1fr}}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:16px}
+    .card h3{margin:0 0 6px;font-size:18px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .section{padding: 40px 0;border-top:1px solid rgba(255,255,255,.06)}
+    h2{font-size: clamp(22px, 3.2vw, 34px);margin:0 0 14px}
+    ul.clean{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+    .badge{display:inline-block;background:rgba(56,189,248,.14);color:#c2f1ff;border:1px solid rgba(56,189,248,.24);padding:6px 10px;border-radius:999px;font-size:12px}
+    .how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media (max-width:800px){.how{grid-template-columns:1fr}}
+    .how .step{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:16px}
+    .how .step b{font-size:14px;display:block;margin-bottom:6px;letter-spacing:.02em}
+    .stickycall{
+      position:fixed;inset:auto 12px 12px 12px;z-index:50;
+      display:flex;justify-content:center;
+    }
+    .stickycall a{
+      flex:1;max-width:800px;background:var(--brand);color:#05270f;
+      border-radius:14px;padding:14px 18px;text-align:center;font-weight:800;
+      box-shadow:0 12px 30px rgba(34,197,94,.35);
+    }
+    footer{color:var(--muted);font-size:14px;padding-bottom:80px}
+    .muted{color:var(--muted)}
+    .map{
+      width:100%;height:360px;border:0;border-radius:14px;filter:saturate(1.1) contrast(1.05) brightness(.95);
+      box-shadow:0 10px 24px rgba(0,0,0,.25);
+    }
+    .brandmark{
+      display:inline-flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.3px
+    }
+    .logo{
+      width:44px;height:44px;border-radius:10px;display:grid;place-items:center;
+      background:conic-gradient(from 0deg,#22c55e, #38bdf8 40%, #22c55e 80%);
+      color:#001b0a;font-size:26px;border:2px solid rgba(255,255,255,.5)
+    }
+    .hero-art{
+      background:radial-gradient(400px 200px at 70% 20%, rgba(255,255,255,.06), transparent);
+      border:1px dashed rgba(255,255,255,.14);border-radius:16px;padding:16px;text-align:center;color:var(--muted);
+    }
+    .hero-art small{display:block;margin-top:8px}
+    .promo{display:flex;gap:10px;align-items:center;margin-top:6px}
+    .promo .code{font-weight:800;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.2);padding:4px 8px;border-radius:8px}
+  </style>
+
+  <!-- Structured data for LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "DeliGo Évian",
+    "image": "",
+    "telephone": "+33 7 59 66 23 38",
+    "areaServed": "Évian-les-Bains et 30 km autour",
+    "openingHours": "Mo-Su 08:00-24:00",
+    "url": "",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Évian-les-Bains",
+      "addressCountry": "FR"
+    },
+    "priceRange": "€",
+    "description": "Livraison locale rapide : restaurants, courses, médicaments, colis."
+  }
+  </script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="brandmark">
+          <div class="logo">🚚</div>
+          <div>DeliGo <span style="color:var(--accent)">Évian</span></div>
+        </div>
+        <h1>On vous livre tout, partout<br/>à Évian et alentours</h1>
+        <p class="lead">Restaurants, courses, médicaments, colis… 7j/7 de 8h à minuit. <b>Tarifs dès 10 €.</b></p>
+        <div class="promo">
+          <span class="badge">Promo lancement</span> <span class="muted">– 2 € sur la première course avec le code</span> <span class="code">GOEV10</span>
+        </div>
+        <div class="cta">
+          <a class="btn" href="tel:+33759662338" aria-label="Appeler DeliGo maintenant">📞 Appeler maintenant</a>
+          <a class="btn outline" href="https://wa.me/33759662338?text=Bonjour%20DeliGo%2C%20j%27aimerais%20une%20livraison%20%C3%A0%20%C3%89vian" target="_blank" rel="noopener">💬 WhatsApp</a>
+        </div>
+        <div class="cardgrid">
+          <div class="card">
+            <h3>🍕 Restaurants</h3>
+            <p>Votre resto préféré, livré à la maison ou au bureau.</p>
+          </div>
+          <div class="card">
+            <h3>🛒 Courses</h3>
+            <p>Petites courses, apéro de dernière minute, dépannage.</p>
+          </div>
+          <div class="card">
+            <h3>💊 Médicaments</h3>
+            <p>Récupération en pharmacie (ordonnance requise le cas échéant).</p>
+          </div>
+          <div class="card">
+            <h3>📦 Coursier</h3>
+            <p>Colis & documents urgents sur le Chablais.</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <!-- Remplacez ce bloc par votre flyer si vous le souhaitez -->
+        <div style="font-size:64px">🗺️</div>
+        <div class="muted">Zone couverte : Évian + 30 km</div>
+        <small>Astuce : ici vous pouvez insérer votre flyer en image (format 4:3).</small>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section">
+      <h2>Comment ça marche ?</h2>
+      <div class="how">
+        <div class="step"><b>1) Appelez-nous</b> Au <a href="tel:+33759662338">07 59 66 23 38</a> et dites-nous ce qu’il vous faut.</div>
+        <div class="step"><b>2) On récupère</b> Restaurant, boutique, pharmacie, supermarché… on s’occupe de tout.</div>
+        <div class="step"><b>3) On livre</b> Rapidement, avec un suivi par message si besoin.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Pourquoi nous choisir ?</h2>
+      <ul class="clean">
+        <li>✅ <b>Rapide & fiable</b> – petites distances, délais courts.</li>
+        <li>✅ <b>Local</b> – basée à Évian, connaissance du terrain.</li>
+        <li>✅ <b>Tarifs clairs</b> – dès 10 € selon la distance.</li>
+        <li>✅ <b>Service humain</b> – on s’adapte à votre besoin.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Zone desservie</h2>
+      <p class="muted">Évian-les-Bains et 30 km autour (Publier, Thonon, Neuvecelle, Amphion, etc.).</p>
+      <iframe class="map" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2775.876355396732!2d6.588!3d46.401!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478eac0b5f6a3a5b%3A0x54f3c3f6a3ad1f0!2sEvian-les-Bains!5e0!3m2!1sfr!2sfr!4v1700000000000">
+      </iframe>
+    </section>
+
+    <section class="section">
+      <h2>Tarifs & horaires</h2>
+      <ul class="clean">
+        <li>🕗 <b>Horaires :</b> 7j/7 de 8h à minuit</li>
+        <li>💶 <b>Tarif de base :</b> dès 10 € (selon distance/attente)</li>
+        <li>📞 <b>Devis immédiat :</b> appelez le <a href="tel:+33759662338">07 59 66 23 38</a></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Avis clients</h2>
+      <div class="cardgrid">
+        <div class="card"><p>⭐⭐⭐⭐⭐ “Livraison en 20 minutes, top !” – Julie, Thonon</p></div>
+        <div class="card"><p>⭐⭐⭐⭐⭐ “Très pratique pour les médicaments.” – Marc, Publier</p></div>
+        <div class="card"><p>⭐⭐⭐⭐⭐ “Prix corrects et super sympa.” – Aïcha, Évian</p></div>
+        <div class="card"><p>⭐⭐⭐⭐⭐ “Sauvé mon apéro 😂” – Sam, Neuvecelle</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="section" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div class="brandmark"><div class="logo">🚚</div> DeliGo Évian</div>
+      <div>
+        <a class="badge" href="tel:+33759662338">📞 07 59 66 23 38</a>
+        <a class="badge" href="#" aria-label="Facebook">Facebook</a>
+        <a class="badge" href="#" aria-label="Instagram">Instagram</a>
+      </div>
+    </div>
+    <p class="muted">© 2025 DeliGo – Livraison locale. Site monopage – hébergement gratuit possible (Netlify, Vercel, GitHub Pages).</p>
+  </footer>
+
+  <div class="stickycall"><a href="tel:+33759662338">📞 Appeler DeliGo maintenant</a></div>
+</body>
+</html>
